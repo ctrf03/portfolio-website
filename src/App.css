@@ -14,9 +14,16 @@ h2 { margin-bottom: 2.5rem; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing
 h3 { margin-bottom: .7rem; font-size: 1.1rem; }
 p { color: #3f4a4b; line-height: 1.7; }
 .intro-copy { max-width: 530px; margin-bottom: 0; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.intro-copy + p { margin-top: 1.5rem; }
 .experience-list { display: grid; gap: 1.5rem; }
 .experience-item, .project-card { padding: 1.5rem; border: 1px solid #d7dfd9; background: #fbfcfa; border-radius: .75rem; }
+.experience-item h3, .project-card h3 { color: #964300; }
 .experience-item p, .project-card p { margin-bottom: 0; }
+.experience-item p + p, .project-card p + p, .experience-item ul, .project-card ul { margin-top: 1rem; }
+.item-meta { color: #657173; font-size: .9rem; font-weight: 700; }
+.experience-item ul, .project-card ul { padding-left: 1.25rem; color: #3f4a4b; line-height: 1.7; }
+.experience-item li + li, .project-card li + li { margin-top: .7rem; }
+.project-card strong { color: #06402B; }
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .project-card { min-height: 180px; }
 .contact a { color: #06402B; font-weight: 700; }
