@@ -1,4 +1,7 @@
 import './App.css'
+import './missing-build-test.css'
+
+const deliberateLintTest = true
 
 const experiences = [
   {
