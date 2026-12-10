@@ -1,5 +1,4 @@
 import './App.css'
-import './missing-build-test.css'
 
 const experiences = [
   {
