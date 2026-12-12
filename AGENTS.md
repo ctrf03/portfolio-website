@@ -56,6 +56,31 @@ The owner should be able to explain the resulting system in interviews.
 - Do not create paid cloud resources, apply Terraform changes,
   or destroy infrastructure without explicit approval.
 
+## Pull request descriptions
+- Use a concise title describing the resulting change.
+- Follow the Markdown template below, replacing placeholders with task-specific details.
+- Describe the final changes and their purpose, rather than the conversation history.
+- Report only validation actually performed. Distinguish automated checks from manual testing, and identify anything not verified.
+- Include relevant remaining work or review steps under Follow-up; use `None.` when there are none.
+
+```markdown
+## Summary
+
+[Briefly describe what changed and why.]
+
+- [Key change.]
+- [Another key change, if relevant.]
+
+## Validation
+
+- `[command actually run]` — [passed or failed, with relevant details].
+- [Manual verification performed, or checks not run and why.]
+
+## Follow-up
+
+- [Remaining work or reviewer action, if applicable.]
+```
+
 ## Completion summary
 After a task, briefly explain:
 1. What changed and why.
