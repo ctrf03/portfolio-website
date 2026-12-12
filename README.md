@@ -65,7 +65,9 @@ Nginx runs in the foreground. Press `Ctrl+C` to stop it. The `--rm` option remov
 
 ## Continuous integration
 
-[The GitHub Actions workflow](.github/workflows/ci.yml) runs on pull requests targeting `main` and pushes to `main`. It uses an Ubuntu runner, read-only repository permissions, Node.js 22, and npm download caching, then runs:
+[The GitHub Actions workflow](.github/workflows/ci.yml) runs on pull requests targeting `main` and pushes to `main`, with read-only repository permissions. Two independent jobs run in parallel on separate Ubuntu runners.
+
+The `ci` job uses Node.js 22 and npm download caching, then runs:
 
 ```bash
 npm ci
@@ -73,7 +75,13 @@ npm run lint
 npm run build
 ```
 
-The workflow checks the frontend; Docker image builds, image publishing, and deployment are not included. Its presence does not establish that a particular GitHub run has passed.
+The `docker-smoke-test` job checks out the source and builds `portfolio-website:ci` using the Dockerfile. This builds the website inside Docker rather than reusing the other job's build output. It then:
+
+1. Starts a background container with runner port `8080` mapped to Nginx port `80`, bound to `127.0.0.1`.
+2. Uses `curl` to request `http://127.0.0.1:8080/`, allowing up to ten attempts with request timeouts and two-second pauses between attempts.
+3. Fails if no request succeeds, prints container logs on failure, and always attempts to stop and remove the container.
+
+The Docker job has a ten-minute timeout. This smoke test checks container startup and HTTP serving; it does not verify browser rendering, interactions, or accessibility. Images are not published and nothing is deployed. Check the GitHub Actions results to confirm whether a particular run passed.
 
 ## Project structure
 
@@ -90,7 +98,7 @@ The workflow checks the frontend; Docker image builds, image publishing, and dep
 | `eslint.config.js` | JavaScript and React lint configuration |
 | `package.json` / `package-lock.json` | Scripts, dependencies, and locked versions |
 | `Dockerfile` / `.dockerignore` | Image build stages and build-context exclusions |
-| `.github/workflows/ci.yml` | Automated lint and build checks |
+| `.github/workflows/ci.yml` | Automated lint, build, and Docker HTTP smoke checks |
 | `docs/troubleshooting.md` | Investigations and lessons learned |
 | `AGENTS.md` | Project purpose and contributor instructions |
 
@@ -99,7 +107,7 @@ The workflow checks the frontend; Docker image builds, image publishing, and dep
 [The troubleshooting log](docs/troubleshooting.md) documents a WSL-to-GitHub connectivity problem while a VPN was active, including diagnostic checks, configuration changes, the outcome, and limits of the conclusions.
 
 - The owner manually confirmed the Docker build and browser access worked, and previously checked browser zoom at 200%.
-- There is no automated test suite, browser automation, or formal accessibility audit. Responsive layout, keyboard navigation, and reduced-motion behaviour still need ongoing manual review.
+- Beyond lint, build, and the Docker HTTP smoke test, there are no automated application tests, browser automation, or formal accessibility audit. Responsive layout, keyboard navigation, and reduced-motion behaviour still need ongoing manual review.
 - The Cloud Portfolio description in `src/App.jsx` still lists CI and containerisation as planned; this README reflects the workflow and Docker files now present.
 - Some starter assets remain, including the Vite favicon, and the HTML title is still `portfolio-website`.
 - Cloud deployment, infrastructure as code, monitoring, and recovery exercises remain planned. No cloud infrastructure or deployment configuration is included yet.
